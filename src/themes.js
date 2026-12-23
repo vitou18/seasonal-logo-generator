@@ -13,7 +13,7 @@ export const THEMES = {
     name: 'light',
     dark: false,
     accent: '#9a9a9a',
-    main: '#1f1f1f',
+    main: '#1A0B5E',
     shadow: 0.2,
     glow: 0.6,
   },
