@@ -6,7 +6,32 @@ One command makes every seasonal version of the **V** logo, in a dark and a ligh
 node generate.js          # or: npm run generate
 ```
 
+Run `npm install` once first (it installs the PNG renderer).
+
 The files go to `output/<season>/`. To see them all side by side, open `output/index.html`.
+
+## Files for each season and theme
+
+| File                          | Size        | Use                                   |
+| ----------------------------- | ----------- | ------------------------------------- |
+| `<name>.svg`                  | vector      | Animated logo                         |
+| `<name>.png`                  | 512 × 512   | Still logo, PWA 512 icon              |
+| `<name>-192.png`              | 192 × 192   | Android / PWA manifest icon           |
+| `<name>-apple-touch-icon.png` | 180 × 180   | iOS home screen                       |
+| `<name>-32.png`, `-16.png`    | 32, 16      | PNG favicon for the browser tab       |
+| `<name>.ico`                  | 16, 32, 48  | `favicon.ico`                         |
+
+`<name>` is for example `christmas-dark` or `new-year-2027-light`. The PNGs have a transparent background and show the logo at rest, without the animation.
+
+To use one on a website, copy the files to your site and add:
+
+```html
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/christmas-light-32.png">
+<link rel="apple-touch-icon" href="/christmas-light-apple-touch-icon.png">
+```
+
+To make only the SVGs, add `--svg-only`.
 
 ## Seasons
 
@@ -26,6 +51,7 @@ node generate.js christmas               # one season
 node generate.js cny ny --year 2028      # several seasons, a chosen year
 node generate.js --theme dark            # dark only (dark | light | dark,light)
 node generate.js --out ./my-logos        # different output folder
+node generate.js --svg-only              # skip the PNGs and .ico
 node generate.js --list                  # list the seasons
 ```
 

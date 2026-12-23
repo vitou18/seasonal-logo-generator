@@ -7,8 +7,9 @@
 //   node generate.js --theme dark        → only dark versions
 //   node generate.js --out ./my-logos    → different output folder
 //   node generate.js --list              → show available seasons
+//   node generate.js --svg-only          → skip the PNGs and favicon
 //
-// Output: animated SVGs (CSS animation; it stops when the viewer has reduce motion turned on).
+// Output: animated SVGs, PNGs (512, 192, 180, 32, 16) and a favicon.ico.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,13 +17,14 @@ import { fileURLToPath } from 'node:url';
 import { SEASONS, ALIASES } from './src/seasons/index.js';
 import { THEMES } from './src/themes.js';
 import { buildSvg } from './src/build.js';
+import { PNG_SIZES, renderPng, buildIco } from './src/raster.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'brand.json'), 'utf8'));
 
 // ---------- args ----------
 const args = process.argv.slice(2);
-const opt = { year: null, themes: ['dark', 'light'], out: path.join(ROOT, 'output'), seasons: [] };
+const opt = { year: null, themes: ['dark', 'light'], out: path.join(ROOT, 'output'), seasons: [], raster: true };
 for (let i = 0; i < args.length; i++) {
   const a = args[i];
   const next = () => {
@@ -32,6 +34,7 @@ for (let i = 0; i < args.length; i++) {
   if (a === '--year' || a === '-y') opt.year = Number(next());
   else if (a === '--theme' || a === '-t') opt.themes = next().split(',');
   else if (a === '--out' || a === '-o') opt.out = path.resolve(next());
+  else if (a === '--svg-only') opt.raster = false;
   else if (a === '--list' || a === '-l') { listSeasons(); process.exit(0); }
   else if (a === '--help' || a === '-h') { help(); process.exit(0); }
   else if (a.startsWith('-')) fail(`Unknown option ${a}`);
@@ -43,7 +46,7 @@ function fail(msg) {
   process.exit(1);
 }
 function help() {
-  console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 12).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+  console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 13).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
 }
 function listSeasons() {
   console.log('Seasons:');
@@ -83,6 +86,11 @@ for (const season of selected) {
     fs.writeFileSync(file, svg);
     files.push({ season, theme: th, file });
     console.log(`✔ ${path.relative(ROOT, file)}`);
+    if (opt.raster) {
+      for (const { size, suffix } of PNG_SIZES) fs.writeFileSync(path.join(dir, `${base}${suffix}.png`), renderPng(svg, size));
+      fs.writeFileSync(path.join(dir, `${base}.ico`), buildIco(svg));
+      console.log(`  + ${base}.png (${PNG_SIZES.map((p) => p.size).join(', ')} px) and ${base}.ico`);
+    }
   }
 }
 
