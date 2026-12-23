@@ -1,0 +1,14 @@
+{
+  "name": "seasonal-logo-generator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Generate seasonal (New Year, Chinese New Year, Khmer New Year, Pchum Ben, Water Festival, Christmas) versions of the V logo in light and dark.",
+  "scripts": {
+    "generate": "node generate.js",
+    "list": "node generate.js --list"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
