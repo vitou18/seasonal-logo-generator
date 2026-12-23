@@ -1,3 +1,4 @@
+import defaultLogo from './default.js';
 import newYear from './new-year.js';
 import khmerNewYear from './khmer-new-year.js';
 import chineseNewYear from './chinese-new-year.js';
@@ -6,7 +7,7 @@ import waterFestival from './water-festival.js';
 import christmas from './christmas.js';
 
 // To add a season: create a file in this folder like the others and list it here.
-export const SEASONS = [newYear, chineseNewYear, khmerNewYear, pchumBen, waterFestival, christmas];
+export const SEASONS = [defaultLogo, newYear, chineseNewYear, khmerNewYear, pchumBen, waterFestival, christmas];
 
 // Short names you can type on the command line.
 export const ALIASES = {
@@ -16,4 +17,5 @@ export const ALIASES = {
   pchum: 'pchum-ben', pchumben: 'pchum-ben', phcumben: 'pchum-ben',
   water: 'water-festival', bonomtouk: 'water-festival', 'bon-om-touk': 'water-festival',
   xmas: 'christmas',
+  plain: 'default', logo: 'default', base: 'default',
 };

@@ -1,6 +1,6 @@
 # Seasonal Logo Generator
 
-One command makes every seasonal version of the **V** logo, in a dark and a light version.
+One command makes the default **V** logo and every seasonal version of it, in a dark and a light version.
 
 ```bash
 node generate.js          # or: npm run generate
@@ -37,6 +37,7 @@ To make only the SVGs, add `--svg-only`.
 
 | id                 | Short names                 | Festival                       |
 | ------------------ | --------------------------- | ------------------------------ |
+| `default`          | `plain`, `logo`, `base`     | Everyday logo (plain V mark)   |
 | `new-year`         | `ny`                        | Happy New Year (year ribbon)   |
 | `chinese-new-year` | `cny`, `chinese`, `lunar`   | Chinese / Lunar New Year       |
 | `khmer-new-year`   | `khmer`, `kny`              | Khmer New Year (សួស្តីឆ្នាំថ្មី)   |
