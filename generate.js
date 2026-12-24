@@ -87,8 +87,8 @@ for (const season of selected) {
     files.push({ season, theme: th, file });
     console.log(`✔ ${path.relative(ROOT, file)}`);
     if (opt.raster) {
-      for (const { size, suffix } of PNG_SIZES) fs.writeFileSync(path.join(dir, `${base}${suffix}.png`), renderPng(svg, size));
-      fs.writeFileSync(path.join(dir, `${base}.ico`), buildIco(svg));
+      for (const { size, suffix, tile } of PNG_SIZES) fs.writeFileSync(path.join(dir, `${base}${suffix}.png`), tile ? renderPng(svg, size, THEMES[th].iconBg) : renderPng(svg, size));
+      fs.writeFileSync(path.join(dir, `${base}.ico`), buildIco(svg, THEMES[th].iconBg));
       console.log(`  + ${base}.png (${PNG_SIZES.map((p) => p.size).join(', ')} px) and ${base}.ico`);
     }
   }

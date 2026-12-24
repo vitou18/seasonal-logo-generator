@@ -1,6 +1,6 @@
 # Seasonal Logo Generator
 
-One command makes the default **V** logo and every seasonal version of it, in a dark and a light version.
+One command makes the original **V** logo and every seasonal version of it, in a dark and a light version.
 
 ```bash
 node generate.js          # or: npm run generate
@@ -15,13 +15,13 @@ The files go to `output/<season>/`. To see them all side by side, open `output/i
 | File                          | Size        | Use                                   |
 | ----------------------------- | ----------- | ------------------------------------- |
 | `<name>.svg`                  | vector      | Animated logo                         |
-| `<name>.png`                  | 512 × 512   | Still logo, PWA 512 icon              |
+| `<name>.png`                  | 512 × 512   | Still logo, transparent background    |
 | `<name>-192.png`              | 192 × 192   | Android / PWA manifest icon           |
 | `<name>-apple-touch-icon.png` | 180 × 180   | iOS home screen                       |
 | `<name>-32.png`, `-16.png`    | 32, 16      | PNG favicon for the browser tab       |
 | `<name>.ico`                  | 16, 32, 48  | `favicon.ico`                         |
 
-`<name>` is for example `christmas-dark` or `new-year-2027-light`. The PNGs have a transparent background and show the logo at rest, without the animation.
+`<name>` is for example `christmas-dark` or `new-year-2027-light`. The PNGs show the logo at rest, without the animation. The 512 PNG has a transparent background; the icons (192, 180, 32, 16 and `.ico`) sit on a solid square, dark `#1e1e2a` for `dark` and white for `light` (set `iconBg` in `src/themes.js`).
 
 To use one on a website, copy the files to your site and add:
 
@@ -37,7 +37,7 @@ To make only the SVGs, add `--svg-only`.
 
 | id                 | Short names                 | Festival                       |
 | ------------------ | --------------------------- | ------------------------------ |
-| `default`          | `plain`, `logo`, `base`     | Everyday logo (plain V mark)   |
+| `original`         | `default`, `plain`, `logo`  | Original logo (plain V mark)   |
 | `new-year`         | `ny`                        | Happy New Year (year ribbon)   |
 | `chinese-new-year` | `cny`, `chinese`, `lunar`   | Chinese / Lunar New Year       |
 | `khmer-new-year`   | `khmer`, `kny`              | Khmer New Year (សួស្តីឆ្នាំថ្មី)   |

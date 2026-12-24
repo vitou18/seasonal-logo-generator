@@ -6,6 +6,7 @@ export const THEMES = {
     dark: true,
     accent: '#6e6e6e',
     main: '#e6e6e6',
+    iconBg: '#1e1e2a', // tile behind the favicon / app icons
     shadow: 0.45, // drop-shadow opacity
     glow: 1, // multiplier for glow / halo opacity
   },
@@ -14,6 +15,7 @@ export const THEMES = {
     dark: false,
     accent: '#9a9a9a',
     main: '#1A0B5E',
+    iconBg: '#ffffff',
     shadow: 0.2,
     glow: 0.6,
   },
