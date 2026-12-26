@@ -44,6 +44,7 @@ To make only the SVGs, add `--svg-only`.
 | `pchum-ben`        | `pchum`, `phcumben`         | Pchum Ben (បុណ្យភ្ជុំបិណ្ឌ)       |
 | `water-festival`   | `water`, `bonomtouk`        | Bon Om Touk (បុណ្យអុំទូក)         |
 | `christmas`        | `xmas`                      | Merry Christmas                |
+| `birthday`         | `bday`, `hbd`               | Happy Birthday (18 NOV ribbon) |
 
 ## Options
 
