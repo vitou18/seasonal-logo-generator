@@ -21,7 +21,7 @@ The files go to `output/<season>/`. To see them all side by side, open `output/i
 | `<name>-32.png`, `-16.png`    | 32, 16      | PNG favicon for the browser tab       |
 | `<name>.ico`                  | 16, 32, 48  | `favicon.ico`                         |
 
-`<name>` is for example `christmas-dark` or `new-year-2027-light`. The PNGs show the logo at rest, without the animation. The 512 PNG has a transparent background; the icons (192, 180, 32, 16 and `.ico`) sit on a solid square, dark `#1e1e2a` for `dark` and white for `light` (set `iconBg` in `src/themes.js`).
+`<name>` is for example `christmas-dark` or `chinese-new-year-2027-light`. The PNGs show the logo at rest, without the animation. The 512 PNG has a transparent background; the icons (192, 180, 32, 16 and `.ico`) sit on a solid square, dark `#1e1e2a` for `dark` and white for `light` (set `iconBg` in `src/themes.js`).
 
 To use one on a website, copy the files to your site and add:
 
@@ -38,7 +38,7 @@ To make only the SVGs, add `--svg-only`.
 | id                 | Short names                 | Festival                       |
 | ------------------ | --------------------------- | ------------------------------ |
 | `original`         | `default`, `plain`, `logo`  | Original logo (plain V mark)   |
-| `new-year`         | `ny`                        | Happy New Year (year ribbon)   |
+| `new-year`         | `ny`                        | Happy New Year (starry ribbon) |
 | `chinese-new-year` | `cny`, `chinese`, `lunar`   | Chinese / Lunar New Year       |
 | `khmer-new-year`   | `khmer`, `kny`              | Khmer New Year (សួស្តីឆ្នាំថ្មី)   |
 | `pchum-ben`        | `pchum`, `phcumben`         | Pchum Ben (បុណ្យភ្ជុំបិណ្ឌ)       |
@@ -57,7 +57,7 @@ node generate.js --svg-only              # skip the PNGs and .ico
 node generate.js --list                  # list the seasons
 ```
 
-- **Year**: if you leave it out, the year is the current one. In December it is the next year, because that is when you need the New Year logo.
+- **Year**: if you leave it out, the year is the current one. In December it is the next year. Only Chinese New Year uses it (the zodiac animal).
 - **Chinese New Year** puts the zodiac animal in the SVG title, for example *Year of the Goat* for 2027.
 - **Animation**: every logo is an animated SVG (CSS animation: fireworks, swaying lanterns, falling snow…). The animation stops when the viewer has "reduce motion" turned on. Open an SVG in a browser to see it move.
 

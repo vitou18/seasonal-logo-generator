@@ -1,18 +1,27 @@
 import { glyph } from '../glyph.js';
-import { digitPaths } from '../digits.js';
 import { pick, g } from '../themes.js';
+
+// A five-point star centred on (cx, cy), outer radius r.
+const star = (cx, cy, r) => {
+  const pts = [];
+  for (let i = 0; i < 10; i++) {
+    const a = (Math.PI / 5) * i - Math.PI / 2;
+    const d = i % 2 ? r * 0.45 : r;
+    pts.push(`${(cx + d * Math.cos(a)).toFixed(1)} ${(cy + d * Math.sin(a)).toFixed(1)}`);
+  }
+  return `M${pts.join('L')}Z`;
+};
 
 export default {
   id: 'new-year',
   name: 'Happy New Year',
-  usesYear: true,
-  render({ t, year, brand }) {
+  render({ t, brand }) {
     const CX = 266; // clock centre (in the V valley)
     const CY = 102;
     const fw = pick(t, ['#f472b6', '#fde047', '#38bdf8'], ['#db2777', '#d97706', '#0284c7']);
     return {
-      title: `${brand.name} Happy New Year ${year} Logo`,
-      desc: `Seasonal New Year logo of ${brand.owner} (${brand.name}) — the ${brand.letter} mark with a midnight clock, party hat, fireworks and a ${year} ribbon.`,
+      title: `${brand.name} Happy New Year Logo`,
+      desc: `Seasonal New Year logo of ${brand.owner} (${brand.name}) — the ${brand.letter} mark with a midnight clock, party hat, fireworks and a starry ribbon.`,
       defs: `
     <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#fbc02d"/><stop offset="1" stop-color="#a8660a"/></linearGradient>
     <linearGradient id="hat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a78bfa"/><stop offset=".5" stop-color="#7c3aed"/><stop offset="1" stop-color="#4c1d95"/></linearGradient>
@@ -65,8 +74,9 @@ export default {
     <path d="M150 440L98 444L114 466L98 490L160 486Z M362 440L414 444L398 466L414 490L352 486Z" fill="#881337"/>
     <path d="M136 424Q256 440 376 424V476Q256 492 136 476Z" fill="url(#ribbon)" stroke="#881337" stroke-width="1.3"/>
     <path d="M142 431Q256 447 370 431M142 470Q256 486 370 470" fill="none" stroke="#fbc02d" stroke-width="1.8"/>
-    <g fill="none" stroke="#fff8dc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-      ${digitPaths(year, 256, 458)}
+    <!-- Stars instead of a year, so the same logo works every New Year. -->
+    <g fill="url(#gold)" stroke="#7a4805" stroke-width="1" stroke-linejoin="round">
+      <path d="${star(196, 457, 11)}"/><path d="${star(256, 459, 15)}"/><path d="${star(316, 457, 11)}"/>
     </g>
   </g></g>
   <circle class="c" cx="36" cy="120" r="4" fill="#fb923c"/><circle class="c c2" cx="44" cy="196" r="3.5" fill="#22c55e"/>
